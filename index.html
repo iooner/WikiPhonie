@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wikiphonie : écoutez Wikipédia en direct</title>
+<meta name="description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<meta name="author" content="iooner">
+<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1513" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAMAUExURUxpcf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////2BgXxwcGv////Pz8zAwLxcXFampqf///////xsbGRoaGBkZFx0dGxgYFh8fHRwcGh4eHCAgHiIiICEhH/7+/iQkIjAwLioqKP39/SkpJyUlIxcXFSgoJvHx8fv7+6ampTQ0Mj8/PYKCgT09OycnJfj4+LKysfr6+khIRvz8/O3t7c7Oznd3dvb29klJRysrKaenpsvLy93d3bq6uiMjIV5eXampqM/PzlRUU+np6XR0c/Dw8Do6OFVVU0REQ62trPf39zk5N2trajAwL+Li4jw8OouLivn5+VFRT0ZGRFBQTmhoZtzc3O7u7tnZ2I2NjMPDw/r6+b6+vTQ0M8HBwfX19ebm5rGxsbOzsr+/vmNjYi8vLSUlJOvr6js7Odvb2zIyMJOTk/Pz85qamWpqaMrKydvb2ri4uEJCQEdHRT4+PIqKiUNDQX5+faysq0NDQu/v71lZV+jo6Ovr67y8vNfX1t/f35WVlE1NS5iYl5mZmH5+fHV1dNHR0JubmsfHx+Li4aOjo5+fnqiop1ZWVLKysmlpZ05OTdXV1GFhX2RkY9bW1kBAPnBwb7e3t+np6PLy8l9fXZ6encTEwz8/PuXl5eDg4NPT0ywsKsDAvzY2NF1dW0xMSzg4N/T08xQUEtra2vT09M3NzNTU029vbsjIx0ZGRby8u7m5uNzc22dnZWJiYRkZFpaWlfz8+4ODgmZmZba2tbCwsNjY2I+PjlNTUWBgXoGBgLOzs46OjYyMi8XFxK6urcXFxdLS0qenp4eHhnp6eT4+Pd7e3i0tK6+vrqKiok9PTVdXVW1tbFpaWKCgn15eXMLCwXd3dU5OTExMSkpKSVtbWfHx8ISEg1hYV/Ly8c/Pzxl3pBoAAAAwdFJOUwD+9J+HWRP380AeuvjFEGYqr/kKuwiY8OKoHEsD6Z2mBdy8nurdCx2378v51FXg9ptIPpUAAAMOSURBVDjLdZN1UNVBEMdPQUHs7u7eu1++5hXdJd1It4GIioIBtmChgoEJKiIGKGF3d3d3d7wYY5zn94/bvdvP7M7t7CKEUJd63Xs2gH/UrE3b9i2RTnWNe4BBtW7VThfvXAv+p/pmCHUw1sWHjXSwMEAYNUf1Omqd/RMOOA03AJjWQZ10Top83ziDRVqgrjrrkjrM3CBgiky05mDaIa1xX3np3naA894+J8b+IpD2GJHr6wAgPnZGxiumucSsGM2KPAL+AhyDmdCD4Owppawied5tKSObI1FOs/gDLFZxBQAOcqGNd34gobGf18QL1HyX34B6odIjD7yt6ZGjAB5RuDwIIJ0+Pvw34CkQeIK5DRO4ACA7jJK6ap5zzjqtSnXUA3lOyoVqeCYjyzTXyxJqUzzAZFvMYlW6HlhLS7bCzCmY9gcIKMPUFjFMPE04uVvmUbEWsLioLJvxXMqy+PXi5bGEx5Hhd4uJ7aRJ/hI3XYYxYYzdUKF02UbMiQiXHIU5Ac8k3tmQ6aGYqS+RpeCxxNI+jhXZJa7aXpXEcdErnkAFT2adPOKsBdxXn5PRr6JkeNP0RRCybidFPsUAlERTAsWU6fpGLedpAUWTj2qIKeV2Jz+l14N5DpuQQVmP0AFBswmueR/L7IkP2sPsra60Fu2Cd0OGxg3JSNU3ypLFs8ZvVbFF4rlU2Wb7rzjsS16S3YanonW6b0LINcb2vvqlMmnBDpmwImALb+vlHkx/jqQKI8B+3loEN4X4FjwQ+I6r+kBEoXb8tx/2cXTCWypxDVhMFcai/n6M1ZWQjUxUSTHhovcmh39X27CJllKBP0QUSHanokFyKhh8hIqHS7EvebEkPmJ1Oc5d+YZYV+YXslY+g9EATpUCUwkrJKVXBfT80gQVFVgNWYzcL5SanQINUV9yfQwcHo1r5i7KtpHSRDTn9jYA18cctrqxBkwao4F9SgDMvSxdNdPiuHn9vLSx2vEWTy4KP6VpdNNGCPWu/9/Ng35NtMtpZlTbcLhB0yb69e5Vp5sBxKRhY01+9BNklEDy/78v7AAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==">
+<link rel="canonical" href="https://wikiphonie.iooner.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wikiphonie">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Wikiphonie : écoutez Wikipédia en direct">
+<meta property="og:description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<meta property="og:url" content="https://wikiphonie.iooner.io/">
+<meta property="og:image" content="https://wikiphonie.iooner.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wikiphonie : une partition où chaque modification de Wikipédia devient une note colorée">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wikiphonie : écoutez Wikipédia en direct">
+<meta name="twitter:description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<meta name="twitter:image" content="https://wikiphonie.iooner.io/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light !important;--bg:#f4f6f3;--panel:#fff;--ink:#10201c;--mute:#5d6d68;--line:#d8e0dc;--add:#108a63;--del:#d2452f;--min:#6a7a95;--bot:#8a949c;--page:#b07800;--user:#6a48d8;--van:#c4002e;--disc:#00739e;--coul:#b45309;--upage:#b8247a}
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]){color-scheme:dark !important;--bg:#0c1513;--panel:#13201d;--ink:#e6efe9;--mute:#8ea19a;--line:#1f302b;--add:#5fd3a8;--del:#ff8a72;--min:#b6c3d8;--bot:#5d6b74;--page:#ffd166;--user:#b79cff;--van:#ff3b5c;--disc:#4cc9f0;--coul:#ff9f43;--upage:#ff7ac6}}
+:root[data-mode=dark]{color-scheme:dark !important;--bg:#0c1513;--panel:#13201d;--ink:#e6efe9;--mute:#8ea19a;--line:#1f302b;--add:#5fd3a8;--del:#ff8a72;--min:#b6c3d8;--bot:#5d6b74;--page:#ffd166;--user:#b79cff;--van:#ff3b5c;--disc:#4cc9f0;--coul:#ff9f43;--upage:#ff7ac6}
+:root[data-mode=light]{color-scheme:light !important;--bg:#f4f6f3;--panel:#fff;--ink:#10201c;--mute:#5d6d68;--line:#d8e0dc;--add:#108a63;--del:#d2452f;--min:#6a7a95;--bot:#8a949c;--page:#b07800;--user:#6a48d8;--van:#c4002e;--disc:#00739e;--coul:#b45309;--upage:#b8247a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--add);outline-offset:2px}
+#st{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+#st i{width:10px;height:10px;border-radius:50%;background:var(--bot);display:inline-block}
+#st.on i{background:var(--add);box-shadow:0 0 0 4px color-mix(in srgb,var(--add) 25%,transparent)}
+#st.err i{background:var(--del)}
+.fig{position:relative;height:clamp(340px,55vh,560px);margin-top:20px;width:100vw;margin-inline:calc(50% - 50vw);background:var(--panel);border-block:1px solid var(--line);overflow:hidden}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#hint{margin:12px 0 0;color:var(--del);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+h2{font-size:20px;margin:0 0 12px}
+.set h2{margin:0}
+.sethead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.reset{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid transparent;background:transparent;color:var(--mute);font-size:13px;font-weight:600;border-radius:99px;transition:color .2s,border-color .2s,background .2s}
+.reset:hover{color:var(--ink);border-color:var(--line)}
+.reset.armed{color:var(--del);border-color:var(--del);background:color-mix(in srgb,var(--del) 10%,transparent)}
+.reset.done{color:var(--add);border-color:var(--add)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.f{display:grid;gap:6px}.f>span{font-size:13px;color:var(--mute);font-weight:600}
+select{appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238ea19a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);padding:0 34px 0 12px;cursor:pointer}
+select:hover{border-color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--add);min-height:44px;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.opts label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
+.sw{appearance:none;-webkit-appearance:none;width:40px;height:24px;border-radius:99px;background:var(--line);position:relative;margin:0;cursor:pointer;transition:background .2s;flex:none}
+.sw::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.sw:checked{background:var(--add)}.sw:checked::before{transform:translateX(16px);background:var(--panel)}
+h3{font-size:16px;margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--line)}h3 small{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.types{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.types label{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:14px;background:var(--bg);transition:opacity .2s}
+.types label:has(input:not(:checked)){opacity:.4;text-decoration:line-through}
+.types label:has(input:focus-visible){outline:3px solid var(--add);outline-offset:2px}
+.types li{position:relative}.types input{position:absolute;opacity:0;width:1px;height:1px}
+.types svg{width:16px;height:16px;flex:none}
+.types small{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px}
+@media (prefers-reduced-motion:reduce){.sw,.sw::before{transition:none}}
+#log{list-style:none;margin:0;padding:0;font-size:15px}
+#log li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+#log li:last-child{border:0}
+#log a{color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#log a:hover{text-decoration:underline}
+#log b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;min-width:5.5em;text-align:right}
+#log em{font-style:normal;color:var(--mute);font-size:13px;white-space:nowrap}
+.empty{color:var(--mute)}
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:4px;border-radius:50%;border:1px solid var(--line);color:var(--mute);font-size:11px;font-weight:700;line-height:1;cursor:help;vertical-align:middle;user-select:none;-webkit-user-select:none}
+.tip:hover,.tip:focus-visible,.tip.open{color:var(--ink);border-color:var(--mute);outline:none}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:-10px;width:max-content;max-width:min(260px,72vw);padding:9px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:400;line-height:1.4;text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;z-index:20;pointer-events:none}
+.tip:hover::after,.tip:focus-visible::after,.tip.open::after{opacity:1;visibility:visible;transform:none}
+.tip.right::after{left:auto;right:-10px}
+.mix{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}.mix summary small{font-weight:400;color:var(--mute);font-size:13px}.mix summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+#mix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;margin:8px 0 12px}@media(max-width:520px){#mix{grid-template-columns:minmax(0,1fr)}}
+#mix label{display:grid;grid-template-columns:minmax(0,1fr) 110px 3.2em;align-items:center;gap:8px;font-size:14px}#mix input{width:100%}#mix output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.mix .ghost{min-height:36px;font-size:14px;padding:0 14px}
+#exit{display:none}
+#unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;min-height:56px;padding:0 26px 0 22px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--panel) 72%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font-size:17px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:opacity .5s,transform .5s;animation:breathe 2.6s ease-in-out infinite;z-index:2}
+#unmute svg{width:22px;height:22px;color:var(--add)}
+#unmute:hover{border-color:var(--add)}
+#unmute.gone{opacity:0;transform:translate(-50%,-50%) scale(.96);pointer-events:none;animation:none}
+@keyframes breathe{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 0 color-mix(in srgb,var(--add) 35%,transparent)}50%{box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 12px color-mix(in srgb,var(--add) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){#unmute{animation:none;transition:none}}
+#bpm2{position:absolute;right:16px;bottom:10px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--mute);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;pointer-events:none}
+.solo header,.solo .grid,.solo footer,.solo #hint{display:none}
+.solo .band{padding:0;max-width:none}
+.solo .fig{position:fixed;inset:0;height:auto;width:auto;margin:0;border-radius:0;border:0;z-index:5}
+.solo #exit{display:block;position:absolute;top:14px;right:14px;min-height:40px;padding:0 16px;font-size:14px;opacity:.35;background:var(--panel);color:var(--ink);border-color:var(--line)}
+.solo #exit:hover,.solo #exit:focus-visible{opacity:1}
+
+.tests{display:flex;flex-wrap:wrap;gap:8px}.tests button{padding:0 14px;font-size:15px;background:transparent;color:var(--ink);border-color:currentColor}.tests button span{color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+main.band{position:relative}
+#theme{position:absolute;top:clamp(16px,2.4vw,30px);right:max(4vw,16px);width:40px;height:40px;min-height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-width:1px;border-color:var(--line);color:var(--mute)}
+#theme:hover{color:var(--ink);border-color:var(--ink)}#theme svg{width:18px;height:18px}
+header h1{padding-right:52px}
+footer{color:var(--mute);font-size:13px}footer p{margin:6px 0}footer a{color:var(--ink)}.ver{margin-left:10px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:12px;font-variant-numeric:tabular-nums}.ver:empty{display:none}
+</style>
+</head>
+<body>
+<main class="band">
+<header>
+<div><h1>Wikiphonie</h1>
+<p>Chaque modification du wiki choisi (Wikipédia en français par défaut) devient une note, en direct. Plus l'édition est grosse, plus la note est grave et longue.</p></div>
+<button id="theme" class="ghost" type="button" aria-label="Changer de thème"></button>
+<div class="go"><span id="st"><i></i><span id="stt">Connexion…</span></span><button id="play" class="ghost">Pause</button><button id="full" class="ghost" title="Afficher seulement la partition">Partition seule</button></div>
+</header>
+<div class="fig" id="fig"><canvas id="cv"></canvas><button id="exit" title="Revenir à la vue normale (Échap)">Quitter ✕</button><button id="unmute" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Cliquez pour activer le son</button><span id="bpm2" title="Notes jouées par minute, sur la dernière minute">— bpm</span><span id="probe" hidden></span></div>
+<p id="hint" hidden></p>
+<div class="grid">
+<section class="card set"><div class="sethead"><h2>Réglages</h2><button type="button" id="reset" class="reset" title="Revenir aux réglages d'origine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Réinitialiser</span></button></div>
+<div class="fields">
+<label class="f"><span>Wiki</span><select autocomplete="off" id="wiki"><option value="fr.wikipedia.org">Wikipédia FR</option><option value="en.wikipedia.org">Wikipédia EN</option><option value="de.wikipedia.org">Wikipédia DE</option><option value="es.wikipedia.org">Wikipédia ES</option><option value="it.wikipedia.org">Wikipédia IT</option><option value="nl.wikipedia.org">Wikipédia NL</option><option value="pt.wikipedia.org">Wikipédia PT</option><option value="ja.wikipedia.org">Wikipédia JA</option><option value="ru.wikipedia.org">Wikipédia RU</option><option value="zh.wikipedia.org">Wikipédia ZH</option><option value="fr.wiktionary.org">Wiktionnaire FR</option><option value="en.wiktionary.org">Wiktionnaire EN</option><option value="fr.wikisource.org">Wikisource FR</option><option value="commons.wikimedia.org">Commons</option><option value="www.wikidata.org">Wikidata</option><option value="*">Tous les wikis (dense)</option></select></label>
+<label class="f"><span>Gamme <span class="tip" tabindex="0" role="button" aria-label="Les notes possibles. Toutes les gammes proposées sonnent juste ensemble ; elles changent seulement l&#x27;ambiance (lumineuse, sombre, orientale…)." data-tip="Les notes possibles. Toutes les gammes proposées sonnent juste ensemble ; elles changent seulement l&#x27;ambiance (lumineuse, sombre, orientale…).">?</span></span><select autocomplete="off" id="scale"><option value="maj">Pentatonique majeure</option><option value="min">Pentatonique mineure</option><option value="sus">Pentatonique suspendue</option><option value="jp">In (japonaise)</option><option value="hira">Hirajoshi</option><option value="blues">Blues</option><option value="ion">Majeure (ionien)</option><option value="dor">Dorien</option><option value="phr">Phrygien</option><option value="lyd">Lydien</option><option value="tons">Par tons (onirique)</option></select></label>
+<label class="f"><span>Sons <span class="tip" tabindex="0" role="button" aria-label="Le timbre des instruments : synthé doux, cloches, marimba, nappes ambient ou son 8-bit." data-tip="Le timbre des instruments : synthé doux, cloches, marimba, nappes ambient ou son 8-bit.">?</span></span><select autocomplete="off" id="kit"><option value="synth">Synthé doux</option><option value="bell">Cloches</option><option value="mar">Marimba</option><option value="amb">Ambient</option><option value="chip">8-bit</option></select></label>
+<label class="f"><span>Volume</span><input type="range" autocomplete="off" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+</div>
+<div class="opts">
+<label><input class="sw" type="checkbox" autocomplete="off" id="ns0"> Articles seulement <span class="tip" tabindex="0" role="button" aria-label="Ignore les discussions, pages utilisateur et pages de maintenance : seules les modifications d&#x27;articles jouent." data-tip="Ignore les discussions, pages utilisateur et pages de maintenance : seules les modifications d&#x27;articles jouent.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="dens" checked> Densité adaptative <span class="tip" tabindex="0" role="button" aria-label="Plus il y a d&#x27;activité, plus la réverbération et l&#x27;accord de fond s&#x27;épaississent." data-tip="Plus il y a d&#x27;activité, plus la réverbération et l&#x27;accord de fond s&#x27;épaississent.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="drone" checked> Accord de fond <span class="tip" tabindex="0" role="button" aria-label="Une nappe grave qui change d&#x27;accord toutes les 30 s ; les notes suivent sa tonalité." data-tip="Une nappe grave qui change d&#x27;accord toutes les 30 s ; les notes suivent sa tonalité.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="rare" checked> Événements rares <span class="tip" tabindex="0" role="button" aria-label="Met en valeur les créations d&#x27;article, les modifications de 10 Ko ou plus et les révocations, avec une étoile, des ondes et un carillon." data-tip="Met en valeur les créations d&#x27;article, les modifications de 10 Ko ou plus et les révocations, avec une étoile, des ondes et un carillon.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="intent" checked> Intention mélodique <span class="tip" tabindex="0" role="button" aria-label="La mélodie suit une direction, puis a de plus en plus envie d&#x27;en changer, avec une part de hasard. Plus les notes sont rapprochées, plus les intervalles sont petits et les changements de direction fréquents." data-tip="La mélodie suit une direction, puis a de plus en plus envie d&#x27;en changer, avec une part de hasard. Plus les notes sont rapprochées, plus les intervalles sont petits et les changements de direction fréquents.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="modul" checked> Modulation à la quinte <span class="tip" tabindex="0" role="button" aria-label="De temps en temps, la tonalité monte ou descend d&#x27;une quinte, selon le même principe de seuil et de hasard. La tonalité en cours s&#x27;affiche à côté du BPM." data-tip="De temps en temps, la tonalité monte ou descend d&#x27;une quinte, selon le même principe de seuil et de hasard. La tonalité en cours s&#x27;affiche à côté du BPM.">?</span></label>
+</div>
+<details class="mix" id="d-instr"><summary>Instruments&nbsp;<span class="tip" tabindex="0" role="button" aria-label="Chaque type de modification a sa couleur, sa forme et son son. Cliquez sur une pastille pour couper ce type ; le chiffre compte ses notes." data-tip="Chaque type de modification a sa couleur, sa forme et son son. Cliquez sur une pastille pour couper ce type ; le chiffre compte ses notes.">?</span></summary>
+<ul class="types" id="types"></ul></details>
+<details class="mix" id="d-mix"><summary>Table de mixage&nbsp;<span class="tip" tabindex="0" role="button" aria-label="Le volume de chaque type de note, de l&#x27;accord de fond et du carillon, indépendamment du volume général. Réglage mémorisé dans ce navigateur." data-tip="Le volume de chaque type de note, de l&#x27;accord de fond et du carillon, indépendamment du volume général. Réglage mémorisé dans ce navigateur.">?</span></summary><div id="mix"></div><button class="ghost" id="mixreset" type="button">Tout remettre à 100 %</button></details>
+<!-- essai des sons
+<h2 style="margin-top:20px">Essayer les sons</h2>
+<div class="tests" id="tests"></div>
+-->
+</section>
+<section class="card"><h2>Dernières éditions</h2><ul id="log"><li class="empty">Rien pour l'instant.</li></ul></section>
+</div>
+<footer><p>Source : flux EventStreams de Wikimedia (recentchange), filtré dans le navigateur sur le wiki choisi.</p>
+<p>Le vandalisme possible n'est repéré que sur Wikipédia FR : édition de la page « Vandalisme en cours » ou par Salebot. C'est un indice, pas une certitude.</p>
+<p>Inspiré librement de <a href="https://listen.hatnote.com/" target="_blank" rel="noopener">Listen to Wikipedia</a> et de <a href="https://www.bitlisten.com/" target="_blank" rel="noopener">BitListen</a>.</p>
+<p>Crafted with ❤ in 🇧🇪 by <a href="https://iooner.io" target="_blank" rel="noopener">iooner</a><span class="ver" id="ver"></span></p></footer>
+</main>
+<script>window.addEventListener('error',e=>{const h=document.getElementById('hint');if(h){h.hidden=false;h.textContent='Erreur : '+(e.message||e)+(e.lineno?' (ligne '+e.lineno+')':'')}});</script>
+<script>
+(function(){
+'use strict';
+const T={
+ add:{n:"Ajout",c:"--add",s:"circle"},del:{n:"Retrait",c:"--del",s:"circle"},
+ min:{n:"Édition mineure",c:"--min",s:"ring"},bot:{n:"Bot",c:"--bot",s:"square"},
+ page:{n:"Nouvelle page",c:"--page",s:"star"},user:{n:"Nouvel inscrit",c:"--user",s:"tri"},
+ van:{n:"Vandalisme possible",c:"--van",s:"diamond"},
+ disc:{n:"Discussion",c:"--disc",s:"pill"},coul:{n:"Coulisses et maintenance",c:"--coul",s:"hex"},upage:{n:"Page utilisateur",c:"--upage",s:"dot"}};
+const on={},cnt={};for(const k in T){on[k]=true;cnt[k]=0}
+const ico=s=>({circle:'<circle cx="9" cy="9" r="7" fill="currentColor"/>',ring:'<circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/>',square:'<rect x="3" y="3" width="12" height="12" rx="2" fill="currentColor"/>',star:'<path d="M9 1l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L9 13.4 4 16.3l1.2-5.6L1 6.9l5.6-.6z" fill="currentColor"/>',tri:'<path d="M9 2l7.5 13h-15z" fill="currentColor"/>',diamond:'<path d="M9 1l8 8-8 8-8-8z" fill="currentColor"/>',pill:'<rect x="1" y="5" width="16" height="8" rx="4" fill="currentColor"/>',hex:'<path d="M9 1.5l6.5 3.75v7.5L9 16.5l-6.5-3.75v-7.5z" fill="currentColor"/>',dot:'<circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3.5" fill="currentColor"/>'})[s];
+const typesEl=document.getElementById('types');
+typesEl.innerHTML=Object.entries(T).map(([k,t])=>`<li><label><input type="checkbox" autocomplete="off" data-k="${k}" checked><svg viewBox="0 0 18 18" style="color:var(${t.c})">${ico(t.s)}</svg>${t.n}<small id="c-${k}">0</small></label></li>`).join('');
+const SIZED={add:1,del:1,min:1,bot:1,van:1,page:1};
+/* essai des sons
+document.getElementById('tests').innerHTML=Object.entries(T).map(([k,t])=>`<button data-t="${k}" style="color:var(${t.c})"><span>${t.n}</span></button>`).join('');
+*/
+typesEl.addEventListener('change',e=>{if(e.target.dataset.k)on[e.target.dataset.k]=e.target.checked});
+const $=id=>document.getElementById(id);
+const probe=$('probe');let pal={};
+const css=v=>pal[v]||(pal[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888');
+setInterval(()=>pal={},2000);
+
+const VERSION='1.2.0';
+$('ver').textContent='v'+VERSION;
+
+// audio
+const SCALES={maj:[0,2,4,7,9],min:[0,3,5,7,10],sus:[0,2,5,7,10],jp:[0,1,5,7,8],hira:[0,2,3,7,8],blues:[0,3,5,6,7,10],ion:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],lyd:[0,2,4,6,7,9,11],tons:[0,2,4,6,8,10]};
+const KITS={synth:p=>p,
+ bell:p=>({...p,type:'sine',a:.004,d:p.d*1.8,mod:p.mod||3.51,lp:8000}),
+ mar:p=>({...p,type:'sine',a:.002,d:Math.min(p.d*.45,.7),mod:0,lp:4000,g:p.g*1.3}),
+ amb:p=>({...p,type:'triangle',a:Math.max(p.a,.5),d:p.d*1.7,mod:0,lp:Math.min(p.lp,1500),g:p.g*.9}),
+ chip:p=>({...p,type:'square',a:.002,d:p.d*.45,mod:0,lp:3200,g:p.g*.45})};
+const WET={synth:.32,bell:.38,mar:.25,amb:.6,chip:.18};
+const ROOT=50;
+let ac,master,wet,voices=0,curBus=null;const MAXV=10;
+// mixage
+const MIX={...Object.fromEntries(Object.entries(T).map(([k,t])=>[k,t.n])),pad:'Accord de fond',rare:'Carillon (rares)'};
+let lv={};try{lv=JSON.parse(localStorage.getItem('pw-mix')||'{}')}catch{}
+const buses={};
+function bus(k){if(!buses[k]){const g=ac.createGain();g.gain.value=lv[k]??1;g.connect(master);g.connect(wet);buses[k]=g}return buses[k]}
+$('mix').innerHTML=Object.entries(MIX).map(([k,n])=>`<label><span>${n}</span><input type="range" autocomplete="off" min="0" max="1.5" step="0.05" data-m="${k}" value="${lv[k]??1}"><output id="mo-${k}">${Math.round((lv[k]??1)*100)} %</output></label>`).join('');
+function setMix(k,v){lv[k]=v;$('mo-'+k).textContent=Math.round(v*100)+' %';if(ac&&buses[k])buses[k].gain.setTargetAtTime(v,ac.currentTime,.05);try{localStorage.setItem('pw-mix',JSON.stringify(lv))}catch{}}
+$('mix').addEventListener('input',e=>{const k=e.target.dataset.m;if(k)setMix(k,+e.target.value)});
+$('mixreset').onclick=()=>{for(const i of document.querySelectorAll('#mix input')){i.value=1;setMix(i.dataset.m,1)}};
+function impulse(sec){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
+function initAudio(){
+ ac=new (window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>refresh();
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(ac.destination);
+ master=ac.createGain();master.gain.value=+$('vol').value;master.connect(comp);
+ const rv=ac.createConvolver();rv.buffer=impulse(3.2);wet=ac.createGain();wet.gain.value=WET[$('kit').value];wet.connect(rv);rv.connect(master);
+}
+// accord de fond
+const PROG=[0,3,1,4,2,3];let pi=0,pad=[],padBus=null;
+function startPad(){if(!ac||!wet)return;const now=ac.currentTime;
+ pad.forEach(o=>{o.g.gain.cancelScheduledValues(now);o.g.gain.setTargetAtTime(0,now,1.3);o.o.forEach(x=>x.stop(now+6))});pad=[];
+ if(!$('drone').checked){croot=0;return}
+ if(!padBus){padBus=ac.createGain();padBus.gain.value=.05;padBus.connect(bus('pad'))}
+ croot=PROG[pi++%PROG.length];
+ for(const d of[-10,-8,-6]){const g=ac.createGain(),fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=650;g.gain.value=0;
+  const o=[0,6].map(dt=>{const x=ac.createOscillator();x.type='triangle';x.frequency.value=freq(d);x.detune.value=dt;x.connect(fl);x.start(now);return x});
+  fl.connect(g).connect(padBus);g.gain.setTargetAtTime(.33,now,1.5);pad.push({o,g})}}
+setInterval(()=>{if(running&&ac)startPad()},30000);
+$('drone').onchange=()=>{if(ac)startPad()};
+$('kit').onchange=()=>{};
+$('vol').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value,ac.currentTime,.05)};
+let croot=0,key=0;
+function freq(deg){const sc=SCALES[$('scale').value],n=sc.length;deg=Math.round((deg+croot)*n/5);const o=Math.floor(deg/n),i=((deg%n)+n)%n;return 440*Math.pow(2,(ROOT+key+12*o+sc[i]-69)/12)}
+function voice(f,p){const kit=$('kit').value;let{type='sine',a=.01,d=1.2,g=.2,t=0,mod=0,lp=6000,detune=0}=KITS[kit]({type:'sine',a:.01,d:1.2,g:.2,t:0,mod:0,lp:6000,detune:0,...p});
+ if(kit==='mar'&&voices<MAXV-1){voices++;const n=ac.currentTime+t,o2=ac.createOscillator(),v2=ac.createGain();o2.frequency.value=f*4;v2.gain.setValueAtTime(g*.4,n);v2.gain.exponentialRampToValueAtTime(.0001,n+.06);o2.connect(v2).connect(curBus||master);o2.start(n);o2.stop(n+.08);o2.onended=()=>voices--}
+ if(voices>=MAXV)return;voices++;
+ const now=ac.currentTime+t,o=ac.createOscillator(),v=ac.createGain(),fl=ac.createBiquadFilter();
+ o.type=type;o.frequency.value=f;o.detune.value=detune;fl.type='lowpass';fl.frequency.value=lp;
+ if(mod){const m=ac.createOscillator(),mg=ac.createGain();m.frequency.value=f*mod;mg.gain.setValueAtTime(f*1.2,now);mg.gain.exponentialRampToValueAtTime(1,now+d);m.connect(mg).connect(o.frequency);m.start(now);m.stop(now+d+.05)}
+ v.gain.setValueAtTime(0,now);v.gain.linearRampToValueAtTime(g,now+a);v.gain.exponentialRampToValueAtTime(.0001,now+a+d);
+ o.connect(fl).connect(v);if(curBus)v.connect(curBus);else{v.connect(master);v.connect(wet)}
+ o.start(now);o.stop(now+a+d+.05);o.onended=()=>voices--;
+}
+function degFor(bytes){const l=Math.log10(Math.max(1,bytes));return Math.round(Math.max(0,Math.min(13,13-l*3.2)))}
+// intention mélodique : la direction s'use, la densité resserre les intervalles
+const MELO={add:1,del:1,min:1,disc:1,coul:1,upage:1};
+const mel={deg:6,dir:1,acc:0,t:0,mod:0,modAt:40+Math.random()*40,fifths:0,fdir:1};
+const NOTE=['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'];
+const keyName=()=>NOTE[((2+key)%12+12)%12];
+function melody(bytes){
+ if(!$('intent').checked)return degFor(bytes);
+ const now=performance.now()/1000,dt=Math.min(4,Math.max(.05,now-(mel.t||now-1)));mel.t=now;
+ const speed=Math.min(1,.5/dt);
+ const r=Math.random(),big=dt>1.5?.45:dt>.6?.25:.08;
+ const step=r<big?(Math.random()<.5?3:2):r<big+.55?1:2;
+ mel.acc+=step*(1+speed);
+ if(mel.acc+Math.random()*8>14||mel.deg+mel.dir*step>13||mel.deg+mel.dir*step<0){mel.dir=-mel.dir;mel.acc=0}
+ mel.deg=Math.max(0,Math.min(13,mel.deg+mel.dir*step));
+ const pull=(degFor(bytes)-mel.deg)*.25;
+ if($('modul').checked&&++mel.mod+Math.random()*15>mel.modAt)modulate();
+ return Math.round(mel.deg+pull);
+}
+function modulate(){mel.mod=0;mel.modAt=40+Math.random()*50;
+ if(Math.abs(mel.fifths)>=2||Math.random()<.25)mel.fdir=mel.fifths>=2?-1:mel.fifths<=-2?1:-mel.fdir;
+ mel.fifths+=mel.fdir;key=((mel.fifths*7)%12+18)%12-6;
+ if(ac&&$('drone').checked)startPad()}
+function sound(k,bytes,rare){
+ if(!ac||!wet||ac.state!=='running')return;
+ curBus=bus('rare');if(rare)[10,12,14,16].forEach((s,i)=>voice(freq(s),{type:'sine',d:1.6,g:.06,t:.25+i*.11,mod:2}));
+ const dg=MELO[k]?melody(bytes):degFor(bytes),f=freq(dg),len=.6+Math.min(2.6,Math.log10(bytes+1)*.7);
+ curBus=bus(k);
+ switch(k){
+  case'add':voice(f,{type:'sine',d:len,g:.22,mod:2,lp:5000});voice(f*2,{type:'sine',d:len*.5,g:.05});break;
+  case'del':voice(f,{type:'triangle',a:.004,d:len*.6,g:.24,lp:1800});break;
+  case'min':voice(freq(dg+5),{type:'sine',d:.5,g:.08});break;
+  case'bot':voice(freq(10+(bytes%5)),{type:'square',a:.002,d:.08,g:.04,lp:2200});break;
+  case'page':[0,2,4].forEach((s,i)=>voice(freq(2+s),{type:'sawtooth',a:.6,d:3,g:.06,lp:1400,detune:i*4-4}));break;
+  case'user':[5,7,9].forEach((s,i)=>voice(freq(s),{type:'sine',d:.9,g:.1,t:i*.12,mod:3.5}));break;
+  case'disc':voice(f,{type:'triangle',d:.5,g:.12,lp:2500});voice(freq(dg+2),{type:'triangle',d:.6,g:.1,t:.16,lp:2500});break;
+  case'coul':voice(freq(dg-3),{type:'square',a:.02,d:Math.min(len,1.4),g:.07,lp:900});voice(freq(dg),{type:'square',a:.02,d:Math.min(len,1.4),g:.05,lp:900});break;
+  case'upage':voice(freq(dg+3),{type:'triangle',a:.003,d:.35,g:.14,lp:3500,mod:2});break;
+  case'van':voice(freq(-5),{type:'sawtooth',a:.3,d:2.4,g:.1,lp:500});voice(freq(-3),{type:'sawtooth',a:.3,d:2.4,g:.07,lp:500,detune:7});break;
+ }
+ return dg;
+}
+
+// partition
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,notes=[];const SPEED=38,ROWS=19;
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0)});ro.observe(cv);
+const yFor=d=>H-24-(d+5)/(ROWS-1)*(H-48);
+function shape(s,x,y,r){cx.beginPath();
+ if(s==='circle'||s==='ring')cx.arc(x,y,r,0,7);
+ else if(s==='square')cx.rect(x-r,y-r,2*r,2*r);
+ else if(s==='diamond'){cx.moveTo(x,y-r*1.3);cx.lineTo(x+r*1.3,y);cx.lineTo(x,y+r*1.3);cx.lineTo(x-r*1.3,y)}
+ else if(s==='tri'){cx.moveTo(x,y-r*1.2);cx.lineTo(x+r*1.1,y+r*.8);cx.lineTo(x-r*1.1,y+r*.8)}
+ else if(s==='pill'){const w=r*1.6;cx.moveTo(x-w+r*.7,y-r*.7);cx.arc(x+w-r*.7,y,r*.7,-Math.PI/2,Math.PI/2);cx.arc(x-w+r*.7,y,r*.7,Math.PI/2,Math.PI*1.5)}
+ else if(s==='hex'){for(let i=0;i<6;i++){const a=i*Math.PI/3-Math.PI/2;cx.lineTo(x+Math.cos(a)*r*1.15,y+Math.sin(a)*r*1.15)}}
+ else if(s==='dot'){cx.arc(x,y,r,0,7);cx.lineWidth=1.5;cx.stroke();cx.beginPath();cx.arc(x,y,r*.45,0,7)}
+ else{for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.5:r*1.3;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}}
+ cx.closePath();
+ if(s==='ring'){cx.lineWidth=2.5;cx.stroke()}else cx.fill()}
+let last=performance.now();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(t){
+ const dt=(t-last)/1000;last=t;cx.clearRect(0,0,W,H);
+ const line=css('--mute'),ink=css('--ink');
+ for(let d=-5;d<ROWS-5;d++){cx.fillStyle=line;cx.globalAlpha=d%5===0?.45:.18;cx.fillRect(0,yFor(d),W,d%5===0?2:1)}cx.globalAlpha=1;
+ cx.font='13px "Familjen Grotesk",sans-serif';cx.textBaseline='middle';
+ for(const n of notes){
+  n.x-=SPEED*dt*(reduce?.4:1);n.age+=dt;
+  const col=css(T[n.k].c),pulse=Math.max(0,1-n.age*1.5);
+  cx.fillStyle=col;cx.strokeStyle=col;cx.globalAlpha=.35*pulse;shape('circle',n.x,n.y,n.r+14*(1-pulse)+4);cx.globalAlpha=1;
+  if(n.tail>0){cx.globalAlpha=.55;cx.fillRect(n.x,n.y-1.5,Math.min(n.tail,W),3);cx.globalAlpha=1}
+  shape(T[n.k].s,n.x,n.y,n.r);
+  if(n.rare){cx.lineWidth=2;for(let j=0;j<2;j++){const ph=(n.age*.7+j*.5)%1;cx.globalAlpha=(1-ph)*Math.max(0,1-n.age/12);cx.beginPath();cx.arc(n.x,n.y,n.r+6+ph*40,0,7);cx.stroke()}cx.globalAlpha=1}
+  if(n.label){const big=n.rare||n.r>9;cx.font=(big?'600 14px':'12px')+' "Familjen Grotesk",sans-serif';cx.fillStyle=n.rare?col:ink;const fade=Math.max(4,W/SPEED)*(big?.9:.6);cx.globalAlpha=Math.max(0,(big?1:.75)*(1-n.age/fade));cx.fillText((n.rare?'★ ':'')+n.label,n.x+n.r+6,n.y-n.age*3);cx.globalAlpha=1}
+ }
+ notes=notes.filter(n=>n.x>-400);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function addNote(rare,k,bytes,dg,title){
+ const r=k==='bot'?3.5:k==='min'?4:Math.min(18,4+Math.log10(bytes+1)*3.4);
+ const lab=title?(title.length>38?title.slice(0,37)+'…':title):'';
+ notes.push({k,x:W-40,y:yFor(dg),r,tail:k==='bot'?0:(.6+Math.log10(bytes+1)*.7)*SPEED*(k==='del'?.6:1),label:lab,age:0,rare});
+}
+
+// tri
+function classify(c){
+ const wk=$('wiki').value,fr=c.server_name==='fr.wikipedia.org';if(wk!=='*'&&c.server_name!==wk)return null;
+ if($('ns0').checked&&c.namespace!==0&&c.type!=='log')return null;
+ if(c.type==='new')return{k:'page',b:(c.length&&c.length.new)||1000};
+ if(c.type==='log')return c.log_type==='newusers'&&c.log_action==='create'?{k:'user',b:100}:null;
+ if(c.type!=='edit')return null;
+ const L=c.length||{},sz=(L.new||0)-(L.old||0);
+ if(fr&&(c.title==='Wikipédia:Vandalisme en cours'||(c.user||'').toLowerCase()==='salebot'))return{k:'van',b:Math.abs(sz)||100,sz};
+ if(c.bot)return{k:'bot',b:Math.abs(sz)||1,sz};
+ if(sz===0)return null;
+ const ns=c.namespace|0;
+ if(ns!==0)return{k:ns%2?'disc':ns===2?'upage':'coul',b:Math.abs(sz),sz};
+ if(c.minor)return{k:'min',b:Math.abs(sz),sz};
+ return{k:sz>0?'add':'del',b:Math.abs(sz),sz};
+}
+const logEl=$('log');let logN=0;
+function addLog(c,r){
+ const li=document.createElement('li'),b=document.createElement('b'),a=document.createElement('a'),em=document.createElement('em');
+ b.style.color=`var(${T[r.k].c})`;b.textContent=r.sz!=null?(r.sz>0?'+':r.sz<0?'−':'±')+Math.abs(r.sz).toLocaleString('fr-FR'):T[r.k].n;
+ a.textContent=c.title||c.user||'';const u=c.notify_url||c.title_url||'';if(/^https:\/\//.test(u))a.href=u;a.target='_blank';a.rel='noopener';
+ em.textContent=T[r.k].n.toLowerCase();
+ li.append(b,a,em);if(!logN++)logEl.innerHTML='';logEl.prepend(li);while(logEl.children.length>12)logEl.lastChild.remove();
+}
+let q=[],qt=null,beats=[],t0=0;
+setInterval(()=>{const n=Date.now();beats=beats.filter(b=>n-b<60000);const span=Math.min(60,Math.max(5,(n-(t0||n))/1000));
+ if(ac&&wet){const bpm=beats.length*60/span,on_=$('dens').checked;wet.gain.setTargetAtTime(WET[$('kit').value]+(on_?Math.min(.35,bpm/150):0),ac.currentTime,2);if(padBus)padBus.gain.setTargetAtTime(.05+(on_?Math.min(.07,bpm/900):0),ac.currentTime,2)}$('bpm2').textContent=((running||beats.length)?Math.round(beats.length*60/span)+' bpm':'— bpm')+' · '+keyName()},1000);
+$('wiki').onchange=()=>{q=[];for(const k in cnt){cnt[k]=0;$('c-'+k).textContent=0}logN=0;logEl.innerHTML='<li class="empty">Rien pour l\'instant.</li>';beats=[];t0=Date.now()};
+function enqueue(c,r){if($('rare').checked){const cm=c.comment||'';r.rare=(r.k==='page'&&(c.namespace|0)===0)||Math.abs(r.sz??0)>=10000||/annul|revert|révoqu|\brv\b|undid|undo/i.test(cm)}if(q.length>20)q.shift();q.push([c,r]);if(!qt)drain()}
+function drain(){const it=q.shift();if(!it){qt=null;return}const[c,r]=it;
+ beats.push(Date.now());if(!c.test){cnt[r.k]++;$('c-'+r.k).textContent=cnt[r.k]}
+ const dg=sound(r.k,r.b,r.rare)??degFor(r.b);addNote(r.rare,r.k,r.b,r.k==='min'?dg+5:r.k==='bot'?10:r.k==='page'?2:r.k==='user'?5:r.k==='van'?-5:dg,c.title);addLog(c,r);
+ qt=setTimeout(drain,90)}
+
+// flux
+const URL_='https://stream.wikimedia.org/v2/stream/recentchange';
+let cto=null,es=null,delay=2000,lastMsg=0,wd=null,running=false,opened=false;
+function status(cls,txt){$('st').className=cls;$('stt').textContent=txt}
+function connect(){
+ if(es)es.close();status('','Connexion…');
+ try{es=new EventSource(URL_)}catch(e){status('err','Flux bloqué');return}
+ clearTimeout(cto);cto=setTimeout(()=>{if(!opened&&running){const h=$('hint');h.hidden=false;h.textContent="Impossible de joindre le flux Wikimedia. Si la page est intégrée dans un cadre, ouvrez index.html directement dans le navigateur.";status('err','Flux injoignable')}},10000);
+ es.onopen=()=>{opened=true;$('hint').hidden=true;delay=2000;refresh()};
+ es.onmessage=e=>{lastMsg=Date.now();let c;try{c=JSON.parse(e.data)}catch{return}const r=classify(c);if(r&&on[r.k])enqueue(c,r)};
+ es.onerror=()=>{if(!opened){const h=$('hint');h.hidden=false;h.textContent="Impossible de joindre le flux Wikimedia. Si la page est intégrée dans un cadre, ouvrez index.html directement dans le navigateur."}if(es.readyState===2){status('err','Coupé, nouvel essai…');setTimeout(()=>running&&connect(),delay);delay=Math.min(delay*2,10000)}else status('','Reconnexion…')};
+}
+function start(){
+ try{if(!ac)initAudio();ac.resume()}catch(e){$('hint').hidden=false;$('hint').textContent='Audio indisponible : '+e.message}running=true;t0=Date.now();lastMsg=Date.now();startPad();connect();
+ wd=setInterval(()=>{if(Date.now()-lastMsg>30000){lastMsg=Date.now();connect()}},5000);
+ $('play').textContent='Pause';$('hint').hidden=true;
+}
+function stop(){running=false;if(es)es.close();es=null;clearInterval(wd);if(ac)ac.suspend();status('','En pause');$('play').textContent='Reprendre';refresh()}
+$('play').onclick=()=>running?stop():start();
+// infobulles
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tip');
+ document.querySelectorAll('.tip.open').forEach(x=>{if(x!==t)x.classList.remove('open')});
+ if(t){e.preventDefault();e.stopPropagation();t.classList.toggle('open')}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.tip.open').forEach(x=>x.classList.remove('open'))});
+function placeTips(){document.querySelectorAll('.tip').forEach(t=>{t.classList.remove('right');if(t.getBoundingClientRect().left>window.innerWidth-280)t.classList.add('right')})}
+placeTips();window.addEventListener('resize',placeTips);
+// thème
+const rootEl=document.documentElement;
+const isDark=()=>rootEl.dataset.mode?rootEl.dataset.mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function paintTheme(){const d=isDark();$('theme').innerHTML=d?SUN:MOON;$('theme').title=d?'Passer en mode jour':'Passer en mode nuit';pal={}}
+let myTheme=null;try{myTheme=localStorage.getItem('pw-theme')}catch{}if(myTheme)rootEl.dataset.mode=myTheme;
+paintTheme();
+$('theme').onclick=()=>{const t=isDark()?'light':'dark';myTheme=t;rootEl.dataset.mode=t;try{localStorage.setItem('pw-theme',t)}catch{}paintTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);
+// autoplay : le son démarre au premier geste
+function wake(){if(running&&ac&&ac.state!=='running')ac.resume().then(refresh)}
+['pointerdown','click','keydown','touchend'].forEach(ev=>document.addEventListener(ev,wake,{capture:true}));
+function refresh(){$('unmute').classList.toggle('gone',!running||!!(ac&&ac.state==='running'));if(opened&&running)status('on','En direct')}
+// réglages mémorisés
+const KEY='wikiphonie-settings',FIELDS=['wiki','scale','kit','vol'],SWITCHES=['ns0','dens','drone','rare','intent','modul'],PANELS=['d-instr','d-mix'];
+function saveSettings(){const o={off:Object.keys(on).filter(k=>!on[k]),open:{}};
+ FIELDS.forEach(id=>o[id]=$(id).value);SWITCHES.forEach(id=>o[id]=$(id).checked);PANELS.forEach(id=>o.open[id]=$(id).open);
+ try{localStorage.setItem(KEY,JSON.stringify(o))}catch{}}
+function applyDefaults(){document.querySelectorAll('input,select').forEach(el=>{
+ if(el.type==='checkbox')el.checked=el.defaultChecked;else if(el.tagName==='SELECT'){const d=[...el.options].findIndex(o=>o.defaultSelected);el.selectedIndex=d<0?0:d}else el.value=el.defaultValue});
+ for(const k in on)on[k]=true}
+function loadSettings(){applyDefaults();let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch{}if(!o)return;
+ FIELDS.forEach(id=>{if(o[id]!=null&&[...($(id).options||[{value:o[id]}])].some(x=>x.value==o[id]))$(id).value=o[id]});
+ SWITCHES.forEach(id=>{if(typeof o[id]==='boolean')$(id).checked=o[id]});
+ (o.off||[]).forEach(k=>{if(k in on){on[k]=false;const c=typesEl.querySelector('[data-k="'+k+'"]');if(c)c.checked=false}});
+ PANELS.forEach(id=>{if(o.open&&o.open[id])$(id).open=true})}
+loadSettings();
+document.querySelector('.set').addEventListener('change',saveSettings);
+$('vol').addEventListener('change',saveSettings);
+PANELS.forEach(id=>$(id).addEventListener('toggle',saveSettings));
+let armT=null;
+$('reset').onclick=()=>{const b=$('reset'),lab=b.querySelector('span');
+ if(!b.classList.contains('armed')){b.classList.add('armed');lab.textContent='Confirmer ?';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('armed');lab.textContent='Réinitialiser'},4000);return}
+ clearTimeout(armT);try{['wikiphonie-settings','pw-mix','pw-theme'].forEach(k=>localStorage.removeItem(k))}catch{}
+ b.classList.remove('armed');b.classList.add('done');lab.textContent='Réinitialisé';setTimeout(()=>location.reload(),500)};
+start();refresh();
+const fig=$('fig');
+function solo(onOff){document.body.classList.toggle('solo',onOff);requestAnimationFrame(()=>ro.observe(cv));
+ if(onOff){try{fig.requestFullscreen?.().catch(()=>{})}catch{}}else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}}
+$('full').onclick=()=>solo(true);$('exit').onclick=()=>solo(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('solo'))solo(false)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('solo'))solo(false)});
+/* essai des sons
+$('tests').addEventListener('click',e=>{const bt=e.target.closest('button[data-t]');if(!bt)return;const k=bt.dataset.t;
+ if(!ac)initAudio();ac.resume().then(()=>{const b=k==='user'?100:Math.max(1,Math.round(Math.pow(10,Math.random()*4.7)));
+  const sz=k==='del'?-b:b;enqueue({title:'Essai · '+T[k].n+(k==='user'?'':' ('+b.toLocaleString('fr-FR')+' o)'),test:true},{k,b,sz:k==='page'||k==='user'?null:sz})})});
+*/
+})();
+</script>
+</body>
+</html>

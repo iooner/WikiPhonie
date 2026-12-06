@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+._*
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Divers
+*.log
+.env*

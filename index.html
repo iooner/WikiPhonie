@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wikiphonie : écoutez Wikipédia en direct</title>
-<meta name="description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<title>Wikiphonie: listen to Wikipedia live</title>
+<meta name="description" content="Listen to Wikipedia live: every edit becomes a note, shaped by its size and type.">
 <meta name="author" content="iooner">
 <meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1513" media="(prefers-color-scheme: dark)">
@@ -12,17 +12,18 @@
 <link rel="canonical" href="https://wikiphonie.iooner.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wikiphonie">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Wikiphonie : écoutez Wikipédia en direct">
-<meta property="og:description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:title" content="Wikiphonie: listen to Wikipedia live">
+<meta property="og:description" content="Listen to Wikipedia live: every edit becomes a note, shaped by its size and type.">
 <meta property="og:url" content="https://wikiphonie.iooner.io/">
 <meta property="og:image" content="https://wikiphonie.iooner.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wikiphonie : une partition où chaque modification de Wikipédia devient une note colorée">
+<meta property="og:image:alt" content="Wikiphonie: a score where every Wikipedia edit becomes a coloured note">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wikiphonie : écoutez Wikipédia en direct">
-<meta name="twitter:description" content="Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.">
+<meta name="twitter:title" content="Wikiphonie: listen to Wikipedia live">
+<meta name="twitter:description" content="Listen to Wikipedia live: every edit becomes a note, shaped by its size and type.">
 <meta name="twitter:image" content="https://wikiphonie.iooner.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
@@ -111,8 +112,9 @@ h3{font-size:16px;margin:18px 0 10px;padding-top:16px;border-top:1px solid var(-
 header{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
 main.band{position:relative}
 #theme{position:absolute;top:clamp(16px,2.4vw,30px);right:max(4vw,16px);width:40px;height:40px;min-height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-width:1px;border-color:var(--line);color:var(--mute)}
-#theme:hover{color:var(--ink);border-color:var(--ink)}#theme svg{width:18px;height:18px}
-header h1{padding-right:52px}
+#theme:hover,#lang:hover{color:var(--ink);border-color:var(--ink)}#theme svg{width:18px;height:18px}
+#lang{position:absolute;top:clamp(16px,2.4vw,30px);right:calc(max(4vw,16px) + 48px);width:40px;height:40px;min-height:40px;padding:0;border-width:1px;border-color:var(--line);color:var(--mute);font-size:13px;letter-spacing:.03em}
+header h1{padding-right:100px}
 footer{color:var(--mute);font-size:13px}footer p{margin:6px 0}footer a{color:var(--ink)}.ver{margin-left:10px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:12px;font-variant-numeric:tabular-nums}.ver:empty{display:none}
 </style>
 </head>
@@ -120,60 +122,120 @@ footer{color:var(--mute);font-size:13px}footer p{margin:6px 0}footer a{color:var
 <main class="band">
 <header>
 <div><h1>Wikiphonie</h1>
-<p>Chaque modification du wiki choisi (Wikipédia en français par défaut) devient une note, en direct. Plus l'édition est grosse, plus la note est grave et longue.</p></div>
-<button id="theme" class="ghost" type="button" aria-label="Changer de thème"></button>
-<div class="go"><span id="st"><i></i><span id="stt">Connexion…</span></span><button id="play" class="ghost">Pause</button><button id="full" class="ghost" title="Afficher seulement la partition">Partition seule</button></div>
+<p data-i18n="intro"></p></div>
+<button id="lang" class="ghost" type="button"></button><button id="theme" class="ghost" type="button" data-i18n-aria="themeAria"></button>
+<div class="go"><span id="st"><i></i><span id="stt"></span></span><button id="play" class="ghost"></button><button id="full" class="ghost" data-i18n="solo" data-i18n-title="soloTitle"></button></div>
 </header>
-<div class="fig" id="fig"><canvas id="cv"></canvas><button id="exit" title="Revenir à la vue normale (Échap)">Quitter ✕</button><button id="unmute" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Cliquez pour activer le son</button><span id="bpm2" title="Notes jouées par minute, sur la dernière minute">— bpm</span><span id="probe" hidden></span></div>
+<div class="fig" id="fig"><canvas id="cv"></canvas><button id="exit" data-i18n="exit" data-i18n-title="exitTitle"></button><button id="unmute" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span data-i18n="unmute"></span></button><span id="bpm2" data-i18n-title="bpmTitle">— bpm</span><span id="probe" hidden></span></div>
 <p id="hint" hidden></p>
 <div class="grid">
-<section class="card set"><div class="sethead"><h2>Réglages</h2><button type="button" id="reset" class="reset" title="Revenir aux réglages d'origine"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Réinitialiser</span></button></div>
+<section class="card set"><div class="sethead"><h2 data-i18n="settings"></h2><button type="button" id="reset" class="reset" data-i18n-title="resetTitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i18n="reset"></span></button></div>
 <div class="fields">
-<label class="f"><span>Wiki</span><select autocomplete="off" id="wiki"><option value="fr.wikipedia.org">Wikipédia FR</option><option value="en.wikipedia.org">Wikipédia EN</option><option value="de.wikipedia.org">Wikipédia DE</option><option value="es.wikipedia.org">Wikipédia ES</option><option value="it.wikipedia.org">Wikipédia IT</option><option value="nl.wikipedia.org">Wikipédia NL</option><option value="pt.wikipedia.org">Wikipédia PT</option><option value="ja.wikipedia.org">Wikipédia JA</option><option value="ru.wikipedia.org">Wikipédia RU</option><option value="zh.wikipedia.org">Wikipédia ZH</option><option value="fr.wiktionary.org">Wiktionnaire FR</option><option value="en.wiktionary.org">Wiktionnaire EN</option><option value="fr.wikisource.org">Wikisource FR</option><option value="commons.wikimedia.org">Commons</option><option value="www.wikidata.org">Wikidata</option><option value="*">Tous les wikis (dense)</option></select></label>
-<label class="f"><span>Gamme <span class="tip" tabindex="0" role="button" aria-label="Les notes possibles. Toutes les gammes proposées sonnent juste ensemble ; elles changent seulement l&#x27;ambiance (lumineuse, sombre, orientale…)." data-tip="Les notes possibles. Toutes les gammes proposées sonnent juste ensemble ; elles changent seulement l&#x27;ambiance (lumineuse, sombre, orientale…).">?</span></span><select autocomplete="off" id="scale"><option value="maj">Pentatonique majeure</option><option value="min">Pentatonique mineure</option><option value="sus">Pentatonique suspendue</option><option value="jp">In (japonaise)</option><option value="hira">Hirajoshi</option><option value="blues">Blues</option><option value="ion">Majeure (ionien)</option><option value="dor">Dorien</option><option value="phr">Phrygien</option><option value="lyd">Lydien</option><option value="tons">Par tons (onirique)</option></select></label>
-<label class="f"><span>Sons <span class="tip" tabindex="0" role="button" aria-label="Le timbre des instruments : synthé doux, cloches, marimba, nappes ambient ou son 8-bit." data-tip="Le timbre des instruments : synthé doux, cloches, marimba, nappes ambient ou son 8-bit.">?</span></span><select autocomplete="off" id="kit"><option value="synth">Synthé doux</option><option value="bell">Cloches</option><option value="mar">Marimba</option><option value="amb">Ambient</option><option value="chip">8-bit</option></select></label>
-<label class="f"><span>Volume</span><input type="range" autocomplete="off" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+<label class="f"><span>Wiki</span><select autocomplete="off" id="wiki"><option value="fr.wikipedia.org" data-i18n="wp| FR"></option><option value="en.wikipedia.org" data-i18n="wp| EN"></option><option value="de.wikipedia.org" data-i18n="wp| DE"></option><option value="es.wikipedia.org" data-i18n="wp| ES"></option><option value="it.wikipedia.org" data-i18n="wp| IT"></option><option value="nl.wikipedia.org" data-i18n="wp| NL"></option><option value="pt.wikipedia.org" data-i18n="wp| PT"></option><option value="ja.wikipedia.org" data-i18n="wp| JA"></option><option value="ru.wikipedia.org" data-i18n="wp| RU"></option><option value="zh.wikipedia.org" data-i18n="wp| ZH"></option><option value="fr.wiktionary.org" data-i18n="wkt| FR"></option><option value="en.wiktionary.org" data-i18n="wkt| EN"></option><option value="fr.wikisource.org" data-i18n="wks| FR"></option><option value="commons.wikimedia.org" data-i18n="commons"></option><option value="www.wikidata.org" data-i18n="wikidata"></option><option value="*" data-i18n="allWikis"></option></select></label>
+<label class="f"><span><span data-i18n="scale"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_scale">?</span></span><select autocomplete="off" id="scale"><option value="maj" data-i18n="sc_maj"></option><option value="min" data-i18n="sc_min"></option><option value="sus" data-i18n="sc_sus"></option><option value="jp" data-i18n="sc_jp"></option><option value="hira" data-i18n="sc_hira"></option><option value="blues" data-i18n="sc_blues"></option><option value="ion" data-i18n="sc_ion"></option><option value="dor" data-i18n="sc_dor"></option><option value="phr" data-i18n="sc_phr"></option><option value="lyd" data-i18n="sc_lyd"></option><option value="tons" data-i18n="sc_tons"></option></select></label>
+<label class="f"><span><span data-i18n="sounds"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_sounds">?</span></span><select autocomplete="off" id="kit"><option value="synth" data-i18n="kit_synth"></option><option value="bell" data-i18n="kit_bell"></option><option value="mar" data-i18n="kit_mar"></option><option value="amb" data-i18n="kit_amb"></option><option value="chip" data-i18n="kit_chip"></option></select></label>
+<label class="f"><span data-i18n="volume"></span><input type="range" autocomplete="off" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
 </div>
 <div class="opts">
-<label><input class="sw" type="checkbox" autocomplete="off" id="ns0"> Articles seulement <span class="tip" tabindex="0" role="button" aria-label="Ignore les discussions, pages utilisateur et pages de maintenance : seules les modifications d&#x27;articles jouent." data-tip="Ignore les discussions, pages utilisateur et pages de maintenance : seules les modifications d&#x27;articles jouent.">?</span></label>
-<label><input class="sw" type="checkbox" autocomplete="off" id="dens" checked> Densité adaptative <span class="tip" tabindex="0" role="button" aria-label="Plus il y a d&#x27;activité, plus la réverbération et l&#x27;accord de fond s&#x27;épaississent." data-tip="Plus il y a d&#x27;activité, plus la réverbération et l&#x27;accord de fond s&#x27;épaississent.">?</span></label>
-<label><input class="sw" type="checkbox" autocomplete="off" id="drone" checked> Accord de fond <span class="tip" tabindex="0" role="button" aria-label="Une nappe grave qui change d&#x27;accord toutes les 30 s ; les notes suivent sa tonalité." data-tip="Une nappe grave qui change d&#x27;accord toutes les 30 s ; les notes suivent sa tonalité.">?</span></label>
-<label><input class="sw" type="checkbox" autocomplete="off" id="rare" checked> Événements rares <span class="tip" tabindex="0" role="button" aria-label="Met en valeur les créations d&#x27;article, les modifications de 10 Ko ou plus et les révocations, avec une étoile, des ondes et un carillon." data-tip="Met en valeur les créations d&#x27;article, les modifications de 10 Ko ou plus et les révocations, avec une étoile, des ondes et un carillon.">?</span></label>
-<label><input class="sw" type="checkbox" autocomplete="off" id="intent" checked> Intention mélodique <span class="tip" tabindex="0" role="button" aria-label="La mélodie suit une direction, puis a de plus en plus envie d&#x27;en changer, avec une part de hasard. Plus les notes sont rapprochées, plus les intervalles sont petits et les changements de direction fréquents." data-tip="La mélodie suit une direction, puis a de plus en plus envie d&#x27;en changer, avec une part de hasard. Plus les notes sont rapprochées, plus les intervalles sont petits et les changements de direction fréquents.">?</span></label>
-<label><input class="sw" type="checkbox" autocomplete="off" id="modul" checked> Modulation à la quinte <span class="tip" tabindex="0" role="button" aria-label="De temps en temps, la tonalité monte ou descend d&#x27;une quinte, selon le même principe de seuil et de hasard. La tonalité en cours s&#x27;affiche à côté du BPM." data-tip="De temps en temps, la tonalité monte ou descend d&#x27;une quinte, selon le même principe de seuil et de hasard. La tonalité en cours s&#x27;affiche à côté du BPM.">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="ns0"> <span data-i18n="ns0"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_ns0">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="dens" checked> <span data-i18n="dens"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_dens">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="drone" checked> <span data-i18n="drone"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_drone">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="rare" checked> <span data-i18n="rare"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_rare">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="intent" checked> <span data-i18n="intent"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_intent">?</span></label>
+<label><input class="sw" type="checkbox" autocomplete="off" id="modul" checked> <span data-i18n="modul"></span> <span class="tip" tabindex="0" role="button" data-i18n-tip="tip_modul">?</span></label>
 </div>
-<details class="mix" id="d-instr"><summary>Instruments&nbsp;<span class="tip" tabindex="0" role="button" aria-label="Chaque type de modification a sa couleur, sa forme et son son. Cliquez sur une pastille pour couper ce type ; le chiffre compte ses notes." data-tip="Chaque type de modification a sa couleur, sa forme et son son. Cliquez sur une pastille pour couper ce type ; le chiffre compte ses notes.">?</span></summary>
+<details class="mix" id="d-instr"><summary><span data-i18n="instr"></span>&nbsp;<span class="tip" tabindex="0" role="button" data-i18n-tip="tip_instr">?</span></summary>
 <ul class="types" id="types"></ul></details>
-<details class="mix" id="d-mix"><summary>Table de mixage&nbsp;<span class="tip" tabindex="0" role="button" aria-label="Le volume de chaque type de note, de l&#x27;accord de fond et du carillon, indépendamment du volume général. Réglage mémorisé dans ce navigateur." data-tip="Le volume de chaque type de note, de l&#x27;accord de fond et du carillon, indépendamment du volume général. Réglage mémorisé dans ce navigateur.">?</span></summary><div id="mix"></div><button class="ghost" id="mixreset" type="button">Tout remettre à 100 %</button></details>
+<details class="mix" id="d-mix"><summary><span data-i18n="mixer"></span>&nbsp;<span class="tip" tabindex="0" role="button" data-i18n-tip="tip_mixer">?</span></summary><div id="mix"></div><button class="ghost" id="mixreset" type="button" data-i18n="mixReset"></button></details>
 <!-- essai des sons
 <h2 style="margin-top:20px">Essayer les sons</h2>
 <div class="tests" id="tests"></div>
 -->
 </section>
-<section class="card"><h2>Dernières éditions</h2><ul id="log"><li class="empty">Rien pour l'instant.</li></ul></section>
+<section class="card"><h2 data-i18n="latest"></h2><ul id="log"><li class="empty" data-i18n="nothing"></li></ul></section>
 </div>
-<footer><p>Source : flux EventStreams de Wikimedia (recentchange), filtré dans le navigateur sur le wiki choisi.</p>
-<p>Le vandalisme possible n'est repéré que sur Wikipédia FR : édition de la page « Vandalisme en cours » ou par Salebot. C'est un indice, pas une certitude.</p>
-<p>Inspiré librement de <a href="https://listen.hatnote.com/" target="_blank" rel="noopener">Listen to Wikipedia</a> et de <a href="https://www.bitlisten.com/" target="_blank" rel="noopener">BitListen</a>.</p>
+<footer><p data-i18n="f1"></p>
+<p data-i18n="f2"></p>
+<p data-i18n-html="f3"></p>
 <p>Crafted with ❤ in 🇧🇪 by <a href="https://iooner.io" target="_blank" rel="noopener">iooner</a><span class="ver" id="ver"></span></p></footer>
 </main>
-<script>window.addEventListener('error',e=>{const h=document.getElementById('hint');if(h){h.hidden=false;h.textContent='Erreur : '+(e.message||e)+(e.lineno?' (ligne '+e.lineno+')':'')}});</script>
+<script>window.addEventListener('error',e=>{const h=document.getElementById('hint');if(h){h.hidden=false;const fr=document.documentElement.lang==='fr';h.textContent=(fr?'Erreur : ':'Error: ')+(e.message||e)+(e.lineno?(fr?' (ligne ':' (line ')+e.lineno+')':'')}});</script>
 <script>
 (function(){
 'use strict';
+// langues
+const I18N={
+fr:{title:'Wikiphonie : écoutez Wikipédia en direct',desc:'Écoutez Wikipédia en direct : chaque modification devient une note, selon sa taille et son type.',
+ intro:"Chaque modification du wiki choisi devient une note, en direct. Plus l'édition est grosse, plus la note est grave et longue.",
+ themeAria:'Changer de thème',toLight:'Passer en mode jour',toDark:'Passer en mode nuit',langTitle:'Switch to English',
+ connecting:'Connexion…',blocked:'Flux bloqué',unreachable:'Flux injoignable',retry:'Coupé, nouvel essai…',reconnect:'Reconnexion…',paused:'En pause',live:'En direct',
+ unreachHint:"Impossible de joindre le flux Wikimedia. Si la page est intégrée dans un cadre, ouvrez index.html directement dans le navigateur.",noAudio:'Audio indisponible : ',
+ pause:'Pause',resume:'Reprendre',solo:'Partition seule',soloTitle:'Afficher seulement la partition',exit:'Quitter ✕',exitTitle:'Revenir à la vue normale (Échap)',
+ unmute:'Cliquez pour activer le son',bpmTitle:'Notes jouées par minute, sur la dernière minute',
+ settings:'Réglages',resetTitle:"Revenir aux réglages d'origine",reset:'Réinitialiser',confirm:'Confirmer ?',resetDone:'Réinitialisé',
+ wp:'Wikipédia',wkt:'Wiktionnaire',wks:'Wikisource',commons:'Commons',wikidata:'Wikidata',allWikis:'Tous les wikis (dense)',
+ scale:'Gamme',tip_scale:"Les notes possibles. Toutes les gammes proposées sonnent juste ensemble ; elles changent seulement l'ambiance (lumineuse, sombre, orientale…).",
+ sc_maj:'Pentatonique majeure',sc_min:'Pentatonique mineure',sc_sus:'Pentatonique suspendue',sc_jp:'In (japonaise)',sc_hira:'Hirajoshi',sc_blues:'Blues',sc_ion:'Majeure (ionien)',sc_dor:'Dorien',sc_phr:'Phrygien',sc_lyd:'Lydien',sc_tons:'Par tons (onirique)',
+ sounds:'Sons',tip_sounds:'Le timbre des instruments : synthé doux, cloches, marimba, nappes ambient ou son 8-bit.',
+ kit_synth:'Synthé doux',kit_bell:'Cloches',kit_mar:'Marimba',kit_amb:'Ambient',kit_chip:'8-bit',volume:'Volume',
+ ns0:'Articles seulement',tip_ns0:"Ignore les discussions, pages utilisateur et pages de maintenance : seules les modifications d'articles jouent.",
+ dens:'Densité adaptative',tip_dens:"Plus il y a d'activité, plus la réverbération et l'accord de fond s'épaississent.",
+ drone:'Accord de fond',tip_drone:"Une nappe grave qui change d'accord toutes les 30 s ; les notes suivent sa tonalité.",
+ rare:'Événements rares',tip_rare:"Met en valeur les créations d'article, les modifications de 10 Ko ou plus et les révocations, avec une étoile, des ondes et un carillon.",
+ intent:'Intention mélodique',tip_intent:"La mélodie suit une direction, puis a de plus en plus envie d'en changer, avec une part de hasard. Plus les notes sont rapprochées, plus les intervalles sont petits et les changements de direction fréquents.",
+ modul:'Modulation à la quinte',tip_modul:"De temps en temps, la tonalité monte ou descend d'une quinte, selon le même principe de seuil et de hasard. La tonalité en cours s'affiche à côté du BPM.",
+ instr:'Instruments',tip_instr:'Chaque type de modification a sa couleur, sa forme et son son. Cliquez sur une pastille pour couper ce type ; le chiffre compte ses notes.',
+ mixer:'Table de mixage',tip_mixer:"Le volume de chaque type de note, de l'accord de fond et du carillon, indépendamment du volume général. Réglage mémorisé dans ce navigateur.",
+ mixReset:'Tout remettre à 100 %',latest:'Dernières éditions',nothing:"Rien pour l'instant.",
+ t_add:'Ajout',t_del:'Retrait',t_min:'Édition mineure',t_bot:'Bot',t_page:'Nouvelle page',t_user:'Nouvel inscrit',t_van:'Vandalisme possible',t_disc:'Discussion',t_coul:'Coulisses et maintenance',t_upage:'Page utilisateur',t_pad:'Accord de fond',t_rare:'Carillon (rares)',
+ f1:'Source : flux EventStreams de Wikimedia (recentchange), filtré dans le navigateur sur le wiki choisi.',
+ f2:"Le vandalisme possible n'est repéré que sur Wikipédia FR : édition de la page « Vandalisme en cours » ou par Salebot. C'est un indice, pas une certitude.",
+ f3:'Inspiré librement de <a href="https://listen.hatnote.com/" target="_blank" rel="noopener">Listen to Wikipedia</a> et de <a href="https://www.bitlisten.com/" target="_blank" rel="noopener">BitListen</a>.',
+ notes:['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],pct:' %',locale:'fr-FR'},
+en:{title:'Wikiphonie: listen to Wikipedia live',desc:'Listen to Wikipedia live: every edit becomes a note, shaped by its size and type.',
+ intro:'Every edit on the chosen wiki becomes a note, live. The bigger the edit, the lower and longer the note.',
+ themeAria:'Toggle theme',toLight:'Switch to light mode',toDark:'Switch to dark mode',langTitle:'Passer en français',
+ connecting:'Connecting…',blocked:'Stream blocked',unreachable:'Stream unreachable',retry:'Disconnected, retrying…',reconnect:'Reconnecting…',paused:'Paused',live:'Live',
+ unreachHint:'Cannot reach the Wikimedia stream. If this page is embedded in a frame, open index.html directly in your browser.',noAudio:'Audio unavailable: ',
+ pause:'Pause',resume:'Resume',solo:'Score only',soloTitle:'Show only the score',exit:'Exit ✕',exitTitle:'Back to normal view (Esc)',
+ unmute:'Click to turn on sound',bpmTitle:'Notes played per minute, over the last minute',
+ settings:'Settings',resetTitle:'Restore default settings',reset:'Reset',confirm:'Confirm?',resetDone:'Reset done',
+ wp:'Wikipedia',wkt:'Wiktionary',wks:'Wikisource',commons:'Commons',wikidata:'Wikidata',allWikis:'All wikis (busy)',
+ scale:'Scale',tip_scale:'The available notes. All the scales sound in tune together; they only change the mood (bright, dark, oriental…).',
+ sc_maj:'Major pentatonic',sc_min:'Minor pentatonic',sc_sus:'Suspended pentatonic',sc_jp:'In (Japanese)',sc_hira:'Hirajoshi',sc_blues:'Blues',sc_ion:'Major (Ionian)',sc_dor:'Dorian',sc_phr:'Phrygian',sc_lyd:'Lydian',sc_tons:'Whole tone (dreamy)',
+ sounds:'Sounds',tip_sounds:'The instruments’ timbre: soft synth, bells, marimba, ambient pads or 8-bit.',
+ kit_synth:'Soft synth',kit_bell:'Bells',kit_mar:'Marimba',kit_amb:'Ambient',kit_chip:'8-bit',volume:'Volume',
+ ns0:'Articles only',tip_ns0:'Ignores talk, user and maintenance pages: only article edits play.',
+ dens:'Adaptive density',tip_dens:'The busier it gets, the thicker the reverb and the background chord.',
+ drone:'Background chord',tip_drone:'A low pad that changes chord every 30 s; the notes follow its key.',
+ rare:'Rare events',tip_rare:'Highlights new articles, edits of 10 KB or more and reverts, with a star, ripples and a chime.',
+ intent:'Melodic intent',tip_intent:'The melody follows a direction, then grows more and more eager to change it, with a touch of chance. The closer together the notes, the smaller the intervals and the more often the direction changes.',
+ modul:'Modulate by fifths',tip_modul:'Every now and then the key moves up or down a fifth, on the same threshold-and-chance principle. The current key is shown next to the BPM.',
+ instr:'Instruments',tip_instr:'Each type of edit has its own colour, shape and sound. Click a chip to mute that type; the number counts its notes.',
+ mixer:'Mixer',tip_mixer:'The volume of each note type, the background chord and the chime, independent of the main volume. Saved in this browser.',
+ mixReset:'Reset all to 100%',latest:'Latest edits',nothing:'Nothing yet.',
+ t_add:'Addition',t_del:'Removal',t_min:'Minor edit',t_bot:'Bot',t_page:'New page',t_user:'New user',t_van:'Possible vandalism',t_disc:'Talk',t_coul:'Project and maintenance',t_upage:'User page',t_pad:'Background chord',t_rare:'Chime (rare events)',
+ f1:'Source: Wikimedia EventStreams (recentchange), filtered in the browser to the chosen wiki.',
+ f2:'Possible vandalism is only detected on French Wikipedia: edits to the “Vandalisme en cours” page or by Salebot. It is a hint, not a certainty.',
+ f3:'Loosely inspired by <a href="https://listen.hatnote.com/" target="_blank" rel="noopener">Listen to Wikipedia</a> and <a href="https://www.bitlisten.com/" target="_blank" rel="noopener">BitListen</a>.',
+ notes:['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],pct:'%',locale:'en-US'}};
+let lang=null;try{lang=localStorage.getItem('pw-lang')}catch{}
+if(!I18N[lang])lang=/^fr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'fr':'en';
+let L=I18N[lang];
+const tn=k=>L['t_'+k];
 const T={
- add:{n:"Ajout",c:"--add",s:"circle"},del:{n:"Retrait",c:"--del",s:"circle"},
- min:{n:"Édition mineure",c:"--min",s:"ring"},bot:{n:"Bot",c:"--bot",s:"square"},
- page:{n:"Nouvelle page",c:"--page",s:"star"},user:{n:"Nouvel inscrit",c:"--user",s:"tri"},
- van:{n:"Vandalisme possible",c:"--van",s:"diamond"},
- disc:{n:"Discussion",c:"--disc",s:"pill"},coul:{n:"Coulisses et maintenance",c:"--coul",s:"hex"},upage:{n:"Page utilisateur",c:"--upage",s:"dot"}};
+ add:{c:"--add",s:"circle"},del:{c:"--del",s:"circle"},
+ min:{c:"--min",s:"ring"},bot:{c:"--bot",s:"square"},
+ page:{c:"--page",s:"star"},user:{c:"--user",s:"tri"},
+ van:{c:"--van",s:"diamond"},
+ disc:{c:"--disc",s:"pill"},coul:{c:"--coul",s:"hex"},upage:{c:"--upage",s:"dot"}};
 const on={},cnt={};for(const k in T){on[k]=true;cnt[k]=0}
 const ico=s=>({circle:'<circle cx="9" cy="9" r="7" fill="currentColor"/>',ring:'<circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/>',square:'<rect x="3" y="3" width="12" height="12" rx="2" fill="currentColor"/>',star:'<path d="M9 1l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L9 13.4 4 16.3l1.2-5.6L1 6.9l5.6-.6z" fill="currentColor"/>',tri:'<path d="M9 2l7.5 13h-15z" fill="currentColor"/>',diamond:'<path d="M9 1l8 8-8 8-8-8z" fill="currentColor"/>',pill:'<rect x="1" y="5" width="16" height="8" rx="4" fill="currentColor"/>',hex:'<path d="M9 1.5l6.5 3.75v7.5L9 16.5l-6.5-3.75v-7.5z" fill="currentColor"/>',dot:'<circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3.5" fill="currentColor"/>'})[s];
 const typesEl=document.getElementById('types');
-typesEl.innerHTML=Object.entries(T).map(([k,t])=>`<li><label><input type="checkbox" autocomplete="off" data-k="${k}" checked><svg viewBox="0 0 18 18" style="color:var(${t.c})">${ico(t.s)}</svg>${t.n}<small id="c-${k}">0</small></label></li>`).join('');
+typesEl.innerHTML=Object.entries(T).map(([k,t])=>`<li><label><input type="checkbox" autocomplete="off" data-k="${k}" checked><svg viewBox="0 0 18 18" style="color:var(${t.c})">${ico(t.s)}</svg><span data-i18n="t_${k}"></span><small id="c-${k}">0</small></label></li>`).join('');
 const SIZED={add:1,del:1,min:1,bot:1,van:1,page:1};
 /* essai des sons
-document.getElementById('tests').innerHTML=Object.entries(T).map(([k,t])=>`<button data-t="${k}" style="color:var(${t.c})"><span>${t.n}</span></button>`).join('');
+document.getElementById('tests').innerHTML=Object.entries(T).map(([k,t])=>`<button data-t="${k}" style="color:var(${t.c})"><span>${tn(k)}</span></button>`).join('');
 */
 typesEl.addEventListener('change',e=>{if(e.target.dataset.k)on[e.target.dataset.k]=e.target.checked});
 const $=id=>document.getElementById(id);
@@ -181,7 +243,7 @@ const probe=$('probe');let pal={};
 const css=v=>pal[v]||(pal[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888');
 setInterval(()=>pal={},2000);
 
-const VERSION='1.2.0';
+const VERSION='1.3.0';
 $('ver').textContent='v'+VERSION;
 
 // audio
@@ -195,12 +257,13 @@ const WET={synth:.32,bell:.38,mar:.25,amb:.6,chip:.18};
 const ROOT=50;
 let ac,master,wet,voices=0,curBus=null;const MAXV=10;
 // mixage
-const MIX={...Object.fromEntries(Object.entries(T).map(([k,t])=>[k,t.n])),pad:'Accord de fond',rare:'Carillon (rares)'};
+const MIX=[...Object.keys(T),'pad','rare'];
+const pct=v=>Math.round(v*100)+L.pct;
 let lv={};try{lv=JSON.parse(localStorage.getItem('pw-mix')||'{}')}catch{}
 const buses={};
 function bus(k){if(!buses[k]){const g=ac.createGain();g.gain.value=lv[k]??1;g.connect(master);g.connect(wet);buses[k]=g}return buses[k]}
-$('mix').innerHTML=Object.entries(MIX).map(([k,n])=>`<label><span>${n}</span><input type="range" autocomplete="off" min="0" max="1.5" step="0.05" data-m="${k}" value="${lv[k]??1}"><output id="mo-${k}">${Math.round((lv[k]??1)*100)} %</output></label>`).join('');
-function setMix(k,v){lv[k]=v;$('mo-'+k).textContent=Math.round(v*100)+' %';if(ac&&buses[k])buses[k].gain.setTargetAtTime(v,ac.currentTime,.05);try{localStorage.setItem('pw-mix',JSON.stringify(lv))}catch{}}
+$('mix').innerHTML=MIX.map(k=>`<label><span data-i18n="t_${k}"></span><input type="range" autocomplete="off" min="0" max="1.5" step="0.05" data-m="${k}" value="${lv[k]??1}"><output id="mo-${k}">${pct(lv[k]??1)}</output></label>`).join('');
+function setMix(k,v){lv[k]=v;$('mo-'+k).textContent=pct(v);if(ac&&buses[k])buses[k].gain.setTargetAtTime(v,ac.currentTime,.05);try{localStorage.setItem('pw-mix',JSON.stringify(lv))}catch{}}
 $('mix').addEventListener('input',e=>{const k=e.target.dataset.m;if(k)setMix(k,+e.target.value)});
 $('mixreset').onclick=()=>{for(const i of document.querySelectorAll('#mix input')){i.value=1;setMix(i.dataset.m,1)}};
 function impulse(sec){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
@@ -240,8 +303,7 @@ function degFor(bytes){const l=Math.log10(Math.max(1,bytes));return Math.round(M
 // intention mélodique : la direction s'use, la densité resserre les intervalles
 const MELO={add:1,del:1,min:1,disc:1,coul:1,upage:1};
 const mel={deg:6,dir:1,acc:0,t:0,mod:0,modAt:40+Math.random()*40,fifths:0,fdir:1};
-const NOTE=['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'];
-const keyName=()=>NOTE[((2+key)%12+12)%12];
+const keyName=()=>L.notes[((2+key)%12+12)%12];
 function melody(bytes){
  if(!$('intent').checked)return degFor(bytes);
  const now=performance.now()/1000,dt=Math.min(4,Math.max(.05,now-(mel.t||now-1)));mel.t=now;
@@ -338,15 +400,15 @@ function classify(c){
 const logEl=$('log');let logN=0;
 function addLog(c,r){
  const li=document.createElement('li'),b=document.createElement('b'),a=document.createElement('a'),em=document.createElement('em');
- b.style.color=`var(${T[r.k].c})`;b.textContent=r.sz!=null?(r.sz>0?'+':r.sz<0?'−':'±')+Math.abs(r.sz).toLocaleString('fr-FR'):T[r.k].n;
+ b.style.color=`var(${T[r.k].c})`;b.textContent=r.sz!=null?(r.sz>0?'+':r.sz<0?'−':'±')+Math.abs(r.sz).toLocaleString(L.locale):tn(r.k);
  a.textContent=c.title||c.user||'';const u=c.notify_url||c.title_url||'';if(/^https:\/\//.test(u))a.href=u;a.target='_blank';a.rel='noopener';
- em.textContent=T[r.k].n.toLowerCase();
+ em.textContent=tn(r.k).toLowerCase();
  li.append(b,a,em);if(!logN++)logEl.innerHTML='';logEl.prepend(li);while(logEl.children.length>12)logEl.lastChild.remove();
 }
 let q=[],qt=null,beats=[],t0=0;
 setInterval(()=>{const n=Date.now();beats=beats.filter(b=>n-b<60000);const span=Math.min(60,Math.max(5,(n-(t0||n))/1000));
  if(ac&&wet){const bpm=beats.length*60/span,on_=$('dens').checked;wet.gain.setTargetAtTime(WET[$('kit').value]+(on_?Math.min(.35,bpm/150):0),ac.currentTime,2);if(padBus)padBus.gain.setTargetAtTime(.05+(on_?Math.min(.07,bpm/900):0),ac.currentTime,2)}$('bpm2').textContent=((running||beats.length)?Math.round(beats.length*60/span)+' bpm':'— bpm')+' · '+keyName()},1000);
-$('wiki').onchange=()=>{q=[];for(const k in cnt){cnt[k]=0;$('c-'+k).textContent=0}logN=0;logEl.innerHTML='<li class="empty">Rien pour l\'instant.</li>';beats=[];t0=Date.now()};
+$('wiki').onchange=()=>{q=[];for(const k in cnt){cnt[k]=0;$('c-'+k).textContent=0}logN=0;logEl.innerHTML='';const e0=document.createElement('li');e0.className='empty';e0.dataset.i18n='nothing';e0.textContent=L.nothing;logEl.append(e0);beats=[];t0=Date.now()};
 function enqueue(c,r){if($('rare').checked){const cm=c.comment||'';r.rare=(r.k==='page'&&(c.namespace|0)===0)||Math.abs(r.sz??0)>=10000||/annul|revert|révoqu|\brv\b|undid|undo/i.test(cm)}if(q.length>20)q.shift();q.push([c,r]);if(!qt)drain()}
 function drain(){const it=q.shift();if(!it){qt=null;return}const[c,r]=it;
  beats.push(Date.now());if(!c.test){cnt[r.k]++;$('c-'+r.k).textContent=cnt[r.k]}
@@ -356,21 +418,22 @@ function drain(){const it=q.shift();if(!it){qt=null;return}const[c,r]=it;
 // flux
 const URL_='https://stream.wikimedia.org/v2/stream/recentchange';
 let cto=null,es=null,delay=2000,lastMsg=0,wd=null,running=false,opened=false;
-function status(cls,txt){$('st').className=cls;$('stt').textContent=txt}
+let stKey='connecting';
+function status(cls,k){$('st').className=cls;stKey=k;$('stt').textContent=L[k]}
 function connect(){
- if(es)es.close();status('','Connexion…');
- try{es=new EventSource(URL_)}catch(e){status('err','Flux bloqué');return}
- clearTimeout(cto);cto=setTimeout(()=>{if(!opened&&running){const h=$('hint');h.hidden=false;h.textContent="Impossible de joindre le flux Wikimedia. Si la page est intégrée dans un cadre, ouvrez index.html directement dans le navigateur.";status('err','Flux injoignable')}},10000);
+ if(es)es.close();status('','connecting');
+ try{es=new EventSource(URL_)}catch(e){status('err','blocked');return}
+ clearTimeout(cto);cto=setTimeout(()=>{if(!opened&&running){const h=$('hint');h.hidden=false;h.textContent=L.unreachHint;status('err','unreachable')}},10000);
  es.onopen=()=>{opened=true;$('hint').hidden=true;delay=2000;refresh()};
  es.onmessage=e=>{lastMsg=Date.now();let c;try{c=JSON.parse(e.data)}catch{return}const r=classify(c);if(r&&on[r.k])enqueue(c,r)};
- es.onerror=()=>{if(!opened){const h=$('hint');h.hidden=false;h.textContent="Impossible de joindre le flux Wikimedia. Si la page est intégrée dans un cadre, ouvrez index.html directement dans le navigateur."}if(es.readyState===2){status('err','Coupé, nouvel essai…');setTimeout(()=>running&&connect(),delay);delay=Math.min(delay*2,10000)}else status('','Reconnexion…')};
+ es.onerror=()=>{if(!opened){const h=$('hint');h.hidden=false;h.textContent=L.unreachHint}if(es.readyState===2){status('err','retry');setTimeout(()=>running&&connect(),delay);delay=Math.min(delay*2,10000)}else status('','reconnect')};
 }
 function start(){
- try{if(!ac)initAudio();ac.resume()}catch(e){$('hint').hidden=false;$('hint').textContent='Audio indisponible : '+e.message}running=true;t0=Date.now();lastMsg=Date.now();startPad();connect();
+ try{if(!ac)initAudio();ac.resume()}catch(e){$('hint').hidden=false;$('hint').textContent=L.noAudio+e.message}running=true;t0=Date.now();lastMsg=Date.now();startPad();connect();
  wd=setInterval(()=>{if(Date.now()-lastMsg>30000){lastMsg=Date.now();connect()}},5000);
- $('play').textContent='Pause';$('hint').hidden=true;
+ $('play').textContent=L.pause;$('hint').hidden=true;
 }
-function stop(){running=false;if(es)es.close();es=null;clearInterval(wd);if(ac)ac.suspend();status('','En pause');$('play').textContent='Reprendre';refresh()}
+function stop(){running=false;if(es)es.close();es=null;clearInterval(wd);if(ac)ac.suspend();status('','paused');$('play').textContent=L.resume;refresh()}
 $('play').onclick=()=>running?stop():start();
 // infobulles
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tip');
@@ -383,7 +446,7 @@ placeTips();window.addEventListener('resize',placeTips);
 const rootEl=document.documentElement;
 const isDark=()=>rootEl.dataset.mode?rootEl.dataset.mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-function paintTheme(){const d=isDark();$('theme').innerHTML=d?SUN:MOON;$('theme').title=d?'Passer en mode jour':'Passer en mode nuit';pal={}}
+function paintTheme(){const d=isDark();$('theme').innerHTML=d?SUN:MOON;$('theme').title=d?L.toLight:L.toDark;pal={}}
 let myTheme=null;try{myTheme=localStorage.getItem('pw-theme')}catch{}if(myTheme)rootEl.dataset.mode=myTheme;
 paintTheme();
 $('theme').onclick=()=>{const t=isDark()?'light':'dark';myTheme=t;rootEl.dataset.mode=t;try{localStorage.setItem('pw-theme',t)}catch{}paintTheme()};
@@ -391,7 +454,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme)
 // autoplay : le son démarre au premier geste
 function wake(){if(running&&ac&&ac.state!=='running')ac.resume().then(refresh)}
 ['pointerdown','click','keydown','touchend'].forEach(ev=>document.addEventListener(ev,wake,{capture:true}));
-function refresh(){$('unmute').classList.toggle('gone',!running||!!(ac&&ac.state==='running'));if(opened&&running)status('on','En direct')}
+function refresh(){$('unmute').classList.toggle('gone',!running||!!(ac&&ac.state==='running'));if(opened&&running)status('on','live')}
 // réglages mémorisés
 const KEY='wikiphonie-settings',FIELDS=['wiki','scale','kit','vol'],SWITCHES=['ns0','dens','drone','rare','intent','modul'],PANELS=['d-instr','d-mix'];
 function saveSettings(){const o={off:Object.keys(on).filter(k=>!on[k]),open:{}};
@@ -405,15 +468,31 @@ function loadSettings(){applyDefaults();let o=null;try{o=JSON.parse(localStorage
  SWITCHES.forEach(id=>{if(typeof o[id]==='boolean')$(id).checked=o[id]});
  (o.off||[]).forEach(k=>{if(k in on){on[k]=false;const c=typesEl.querySelector('[data-k="'+k+'"]');if(c)c.checked=false}});
  PANELS.forEach(id=>{if(o.open&&o.open[id])$(id).open=true})}
+// langue de l'interface
+function setWikiDefault(){for(const o of $('wiki').options)o.defaultSelected=o.value===lang+'.wikipedia.org'}
+function applyLang(){L=I18N[lang];rootEl.lang=lang;document.title=L.title;
+ const md=document.querySelector('meta[name=description]');if(md)md.content=L.desc;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const[k,suf='']=el.dataset.i18n.split('|');el.textContent=L[k]+suf});
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=L[el.dataset.i18nHtml]);
+ document.querySelectorAll('[data-i18n-title]').forEach(el=>el.title=L[el.dataset.i18nTitle]);
+ document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',L[el.dataset.i18nAria]));
+ document.querySelectorAll('[data-i18n-tip]').forEach(el=>{const t=L[el.dataset.i18nTip];el.dataset.tip=t;el.setAttribute('aria-label',t)});
+ document.querySelectorAll('#mix input').forEach(i=>$('mo-'+i.dataset.m).textContent=pct(+i.value));
+ $('lang').textContent=lang==='fr'?'EN':'FR';$('lang').title=L.langTitle;$('lang').setAttribute('aria-label',L.langTitle);
+ $('play').textContent=running?L.pause:L.resume;status($('st').className,stKey);paintTheme();placeTips()}
+$('lang').onclick=()=>{const prev=lang;lang=lang==='fr'?'en':'fr';try{localStorage.setItem('pw-lang',lang)}catch{}
+ setWikiDefault();applyLang();
+ if($('wiki').value===prev+'.wikipedia.org'){$('wiki').value=lang+'.wikipedia.org';$('wiki').onchange();saveSettings()}};
+setWikiDefault();applyLang();
 loadSettings();
 document.querySelector('.set').addEventListener('change',saveSettings);
 $('vol').addEventListener('change',saveSettings);
 PANELS.forEach(id=>$(id).addEventListener('toggle',saveSettings));
 let armT=null;
 $('reset').onclick=()=>{const b=$('reset'),lab=b.querySelector('span');
- if(!b.classList.contains('armed')){b.classList.add('armed');lab.textContent='Confirmer ?';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('armed');lab.textContent='Réinitialiser'},4000);return}
- clearTimeout(armT);try{['wikiphonie-settings','pw-mix','pw-theme'].forEach(k=>localStorage.removeItem(k))}catch{}
- b.classList.remove('armed');b.classList.add('done');lab.textContent='Réinitialisé';setTimeout(()=>location.reload(),500)};
+ if(!b.classList.contains('armed')){b.classList.add('armed');lab.textContent=L.confirm;clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('armed');lab.textContent=L.reset},4000);return}
+ clearTimeout(armT);try{['wikiphonie-settings','pw-mix','pw-theme','pw-lang'].forEach(k=>localStorage.removeItem(k))}catch{}
+ b.classList.remove('armed');b.classList.add('done');lab.textContent=L.resetDone;setTimeout(()=>location.reload(),500)};
 start();refresh();
 const fig=$('fig');
 function solo(onOff){document.body.classList.toggle('solo',onOff);requestAnimationFrame(()=>ro.observe(cv));
@@ -424,7 +503,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 /* essai des sons
 $('tests').addEventListener('click',e=>{const bt=e.target.closest('button[data-t]');if(!bt)return;const k=bt.dataset.t;
  if(!ac)initAudio();ac.resume().then(()=>{const b=k==='user'?100:Math.max(1,Math.round(Math.pow(10,Math.random()*4.7)));
-  const sz=k==='del'?-b:b;enqueue({title:'Essai · '+T[k].n+(k==='user'?'':' ('+b.toLocaleString('fr-FR')+' o)'),test:true},{k,b,sz:k==='page'||k==='user'?null:sz})})});
+  const sz=k==='del'?-b:b;enqueue({title:'Essai · '+tn(k)+(k==='user'?'':' ('+b.toLocaleString(L.locale)+' o)'),test:true},{k,b,sz:k==='page'||k==='user'?null:sz})})});
 */
 })();
 </script>

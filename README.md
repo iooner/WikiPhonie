@@ -15,6 +15,7 @@
 - **Table de mixage** par type d'édition (ajout, suppression, mineure, bot, nouvelle page, page utilisateur, discussion…).
 - **Partition visuelle** colorée, avec un mode plein écran « partition seule ».
 - **Repérage du vandalisme possible** (Wikipédia FR uniquement).
+- **Bilingue anglais / français** : la langue suit celle du navigateur (français si le navigateur est en français, anglais sinon), avec un bouton FR/EN à côté du thème. Le wiki par défaut suit la même règle (Wikipédia FR ou EN).
 - Thème clair / sombre.
 
 ## Utilisation
